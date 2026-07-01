@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TCC – Subjects</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="inner-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="images/tcc-logo.svg" alt="TCC" class="sidebar-logo"/>
+      <span class="sidebar-title">TCC Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">🏠 Dashboard</a>
+      <a href="enrollment.html" class="nav-item">📋 Enrollment</a>
+      <a href="subjects.html" class="nav-item active">📚 Subjects</a>
+      <a href="schedule.html" class="nav-item">📅 Schedule</a>
+      <a href="grades.html" class="nav-item">📊 Grades</a>
+      <a href="payments.html" class="nav-item">💳 Payments</a>
+      <a href="profile.html" class="nav-item">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item logout">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">My Subjects</div>
+      <div class="topbar-user">
+        <img src="images/avatar.svg" alt="Student" class="user-avatar"/>
+        <div><div class="user-name">Juan dela Cruz</div><div class="user-id">2024-00001</div></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="dash-card">
+        <div class="card-header">
+          <h3>Enrolled Subjects – 2nd Semester 2024-2025</h3>
+          <span class="tag green">21 Units</span>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr><th>Code</th><th>Subject</th><th>Units</th><th>Instructor</th><th>Schedule</th><th>Room</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CS221</td><td>Data Structures & Algorithms</td><td>3</td>
+              <td>Prof. Reyes</td><td>MWF 7:30–8:30 AM</td><td>ICT 301</td>
+              <td><span class="tag green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>CS222</td><td>Object-Oriented Programming</td><td>3</td>
+              <td>Prof. Santos</td><td>TTh 9:00–10:30 AM</td><td>ICT 302</td>
+              <td><span class="tag green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>CS223</td><td>Human-Computer Interaction</td><td>3</td>
+              <td>Prof. Cruz</td><td>MWF 10:00–11:00 AM</td><td>ICT 303</td>
+              <td><span class="tag green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>MATH201</td><td>Discrete Mathematics</td><td>3</td>
+              <td>Prof. Garcia</td><td>TTh 1:00–2:30 PM</td><td>Math 101</td>
+              <td><span class="tag green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>ENG201</td><td>Technical Writing</td><td>3</td>
+              <td>Prof. Mendoza</td><td>MWF 2:30–3:30 PM</td><td>Eng 201</td>
+              <td><span class="tag yellow">Pending</span></td>
+            </tr>
+            <tr>
+              <td>PE201</td><td>Physical Education 2</td><td>2</td>
+              <td>Prof. Bautista</td><td>Sat 8:00–10:00 AM</td><td>Gym</td>
+              <td><span class="tag green">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>NSTP201</td><td>NSTP – ROTC</td><td>3</td>
+              <td>Capt. Aguila</td><td>Sat 1:00–4:00 PM</td><td>Covered Court</td>
+              <td><span class="tag green">Confirmed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>

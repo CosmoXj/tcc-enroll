@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TCC – Admin / Faculty Login</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="login-page admin-login">
+  <div class="bg-overlay admin-overlay"></div>
+  <div class="bg-pattern"></div>
+
+  <div class="login-wrapper" style="justify-content:center">
+    <div class="login-form-panel">
+      <div class="form-card">
+        <div class="form-header">
+          <img src="images/tcc-logo.svg" alt="TCC" class="form-logo"/>
+          <h2>Admin / Faculty</h2>
+          <p>Authorized personnel only</p>
+        </div>
+
+        <form onsubmit="adminLogin(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <div class="input-wrap"><span class="input-icon">👤</span><input type="text" placeholder="Admin username" required/></div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" placeholder="Enter password" required/></div>
+          </div>
+          <div class="form-group">
+            <label>Role</label>
+            <div class="input-wrap">
+              <select style="flex:1;border:none;background:transparent;padding:0;font-family:inherit;font-size:0.95rem;">
+                <option>Registrar</option>
+                <option>Faculty</option>
+                <option>Cashier</option>
+                <option>IT Administrator</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-login" style="background:var(--secondary)">Login as Admin</button>
+          <div class="form-footer">
+            <p><a href="index.html">← Student Login</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    function adminLogin(e) {
+      e.preventDefault();
+      alert('Admin portal is under development. Contact IT support.');
+    }
+  </script>
+</body>
+</html>

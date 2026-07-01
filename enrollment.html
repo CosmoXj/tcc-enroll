@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TCC – Enrollment</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="inner-page">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="images/tcc-logo.svg" alt="TCC" class="sidebar-logo"/>
+      <span class="sidebar-title">TCC Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">🏠 Dashboard</a>
+      <a href="enrollment.html" class="nav-item active">📋 Enrollment</a>
+      <a href="subjects.html" class="nav-item">📚 Subjects</a>
+      <a href="schedule.html" class="nav-item">📅 Schedule</a>
+      <a href="grades.html" class="nav-item">📊 Grades</a>
+      <a href="payments.html" class="nav-item">💳 Payments</a>
+      <a href="profile.html" class="nav-item">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item logout">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">Online Enrollment</div>
+      <div class="topbar-user">
+        <img src="images/avatar.svg" alt="Student" class="user-avatar"/>
+        <div>
+          <div class="user-name">Saint John Johannes L. Tuquero</div>
+          <div class="user-id">2024-00001 | BSCS 2B</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ENROLLMENT STEPS -->
+      <div class="steps-bar">
+        <div class="step active" id="step-indicator-1">
+          <div class="step-num">1</div>
+          <div class="step-label">Verify Info</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-indicator-2">
+          <div class="step-num">2</div>
+          <div class="step-label">Select Subjects</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-indicator-3">
+          <div class="step-num">3</div>
+          <div class="step-label">Review</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-indicator-4">
+          <div class="step-num">4</div>
+          <div class="step-label">Confirm</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Student Information -->
+      <div class="enrollment-step" id="step1">
+        <div class="dash-card">
+          <div class="card-header"><h3>Step 1: Verify Your Information</h3></div>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Full Name</label>
+              <input type="text" value="Saint John Johannes L. Tuquero" readonly class="info-input readonly"/>
+            </div>
+            <div class="info-item">
+              <label>Student ID</label>
+              <input type="text" value="2024-00001" readonly class="info-input readonly"/>
+            </div>
+            <div class="info-item">
+              <label>Program</label>
+              <input type="text" value="BS Computer Science" readonly class="info-input readonly"/>
+            </div>
+            <div class="info-item">
+              <label>Year & Section</label>
+              <input type="text" value="2nd Year – Section B" readonly class="info-input readonly"/>
+            </div>
+            <div class="info-item">
+              <label>Academic Year</label>
+              <input type="text" value="2024–2025" readonly class="info-input readonly"/>
+            </div>
+            <div class="info-item">
+              <label>Semester</label>
+              <input type="text" value="2nd Semester" readonly class="info-input readonly"/>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="btn-primary" onclick="nextStep(2)">Next: Select Subjects →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Subject Selection -->
+      <div class="enrollment-step hidden" id="step2">
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>Step 2: Select Subjects</h3>
+            <span class="unit-counter">Selected Units: <strong id="unitCount">0</strong> / 25 max</span>
+          </div>
+
+          <div class="search-bar">
+            <input type="text" id="subjectSearch" placeholder="🔍 Search subjects..." oninput="filterSubjects()"/>
+            <select id="deptFilter" onchange="filterSubjects()">
+              <option value="">All Departments</option>
+              <option value="CS">Computer Science</option>
+              <option value="MATH">Mathematics</option>
+              <option value="ENG">English</option>
+              <option value="PE">Physical Education</option>
+              <option value="NSTP">NSTP</option>
+            </select>
+          </div>
+
+          <table class="subjects-table" id="subjectsTable">
+            <thead>
+              <tr>
+                <th>Select</th>
+                <th>Code</th>
+                <th>Subject Title</th>
+                <th>Units</th>
+                <th>Instructor</th>
+                <th>Schedule</th>
+                <th>Slots</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-dept="CS" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>CS223</td><td>Human-Computer Interaction</td><td>3</td>
+                <td>Prof. Reyes</td><td>MWF 7:30–8:30 AM</td>
+                <td><span class="slot-badge green">32/40</span></td>
+              </tr>
+              <tr data-dept="CS" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>CS224</td><td>Database Management</td><td>3</td>
+                <td>Prof. Santos</td><td>TTh 9:00–10:30 AM</td>
+                <td><span class="slot-badge green">20/40</span></td>
+              </tr>
+              <tr data-dept="CS" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>CS225</td><td>Software Engineering</td><td>3</td>
+                <td>Prof. Cruz</td><td>MWF 10:00–11:00 AM</td>
+                <td><span class="slot-badge yellow">38/40</span></td>
+              </tr>
+              <tr data-dept="CS" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>CS226</td><td>Object-Oriented Programming</td><td>3</td>
+                <td>Prof. Lim</td><td>TTh 1:00–2:30 PM</td>
+                <td><span class="slot-badge green">15/40</span></td>
+              </tr>
+              <tr data-dept="MATH" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>MATH202</td><td>Calculus II</td><td>3</td>
+                <td>Prof. Garcia</td><td>MWF 1:00–2:00 PM</td>
+                <td><span class="slot-badge red">39/40</span></td>
+              </tr>
+              <tr data-dept="MATH" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>MATH203</td><td>Statistics & Probability</td><td>3</td>
+                <td>Prof. Torres</td><td>TTh 3:00–4:30 PM</td>
+                <td><span class="slot-badge green">22/40</span></td>
+              </tr>
+              <tr data-dept="ENG" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>ENG202</td><td>Technical Communication</td><td>3</td>
+                <td>Prof. Mendoza</td><td>MWF 2:30–3:30 PM</td>
+                <td><span class="slot-badge green">10/40</span></td>
+              </tr>
+              <tr data-dept="PE" data-units="2">
+                <td><input type="checkbox" class="subject-check" value="2" onchange="updateUnits()"/></td>
+                <td>PE201</td><td>Physical Education 2</td><td>2</td>
+                <td>Prof. Bautista</td><td>Sat 8:00–10:00 AM</td>
+                <td><span class="slot-badge green">18/40</span></td>
+              </tr>
+              <tr data-dept="NSTP" data-units="3">
+                <td><input type="checkbox" class="subject-check" value="3" onchange="updateUnits()"/></td>
+                <td>NSTP201</td><td>National Service Training</td><td>3</td>
+                <td>Prof. Aquino</td><td>Sat 1:00–4:00 PM</td>
+                <td><span class="slot-badge green">25/50</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="step-actions">
+            <button class="btn-secondary" onclick="nextStep(1)">← Back</button>
+            <button class="btn-primary" onclick="nextStep(3)">Next: Review →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Review -->
+      <div class="enrollment-step hidden" id="step3">
+        <div class="dash-card">
+          <div class="card-header"><h3>Step 3: Review Your Enrollment</h3></div>
+          <div id="reviewContent">
+            <p style="color:var(--text-muted); text-align:center; padding:2rem;">Please go back and select your subjects first.</p>
+          </div>
+          <div class="step-actions">
+            <button class="btn-secondary" onclick="nextStep(2)">← Back</button>
+            <button class="btn-primary" onclick="nextStep(4)">Confirm Enrollment →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Confirmation -->
+      <div class="enrollment-step hidden" id="step4">
+        <div class="dash-card confirm-card">
+          <div class="confirm-icon">🎉</div>
+          <h2>Enrollment Submitted!</h2>
+          <p>Your enrollment has been successfully submitted for review.</p>
+          <div class="confirm-details">
+            <div class="confirm-row"><span>Reference No.:</span><strong>TCC-2025-0001</strong></div>
+            <div class="confirm-row"><span>Status:</span><span class="tag yellow">Pending Approval</span></div>
+            <div class="confirm-row"><span>Submitted:</span><strong id="submitTime"></strong></div>
+          </div>
+          <div class="step-actions center">
+            <a href="dashboard.html" class="btn-primary">← Back to Dashboard</a>
+            <a href="payments.html" class="btn-secondary">Proceed to Payment →</a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/enrollment.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

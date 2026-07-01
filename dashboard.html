@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TCC – Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="inner-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="images/tcc-logo.svg" alt="TCC" class="sidebar-logo"/>
+      <span class="sidebar-title">TCC Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a href="enrollment.html" class="nav-item">
+        <span class="nav-icon">📋</span> Enrollment
+      </a>
+      <a href="subjects.html" class="nav-item">
+        <span class="nav-icon">📚</span> Subjects
+      </a>
+      <a href="schedule.html" class="nav-item">
+        <span class="nav-icon">📅</span> Schedule
+      </a>
+      <a href="grades.html" class="nav-item">
+        <span class="nav-icon">📊</span> Grades
+      </a>
+      <a href="payments.html" class="nav-item">
+        <span class="nav-icon">💳</span> Payments
+      </a>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon">👤</span> Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item logout">
+        <span class="nav-icon">🚪</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-user">
+        <img src="images/avatar.svg" alt="Student" class="user-avatar"/>
+        <div>
+          <div class="user-name">Saint John Johannes L. Tuquero</div>
+          <div class="user-id">2024-00001 | BSCS 2B</div>
+        </div>
+        <div class="notif-bell">🔔 <span class="notif-badge">3</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- WELCOME BANNER -->
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2>Welcome back, Saint John! 👋</h2>
+          <p>A.Y. 2024–2025 | 2nd Semester Enrollment is now <span class="status-open">OPEN</span></p>
+        </div>
+        <a href="enrollment.html" class="btn-enroll-now">Enroll Now →</a>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">📚</div>
+          <div class="stat-info">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Enrolled Subjects</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-info">
+            <div class="stat-value">21</div>
+            <div class="stat-label">Total Units</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">💰</div>
+          <div class="stat-info">
+            <div class="stat-value">₱12,500</div>
+            <div class="stat-label">Balance Due</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">📅</div>
+          <div class="stat-info">
+            <div class="stat-value">Jan 20</div>
+            <div class="stat-label">Last Day to Enroll</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO COLUMN SECTION -->
+      <div class="dash-grid">
+        <!-- Recent Subjects -->
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>Current Subjects</h3>
+            <a href="subjects.html">View All</a>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Code</th><th>Subject</th><th>Units</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CS221</td><td>Data Structures</td><td>3</td><td><span class="tag green">Enrolled</span></td></tr>
+              <tr><td>CS222</td><td>Algorithms</td><td>3</td><td><span class="tag green">Enrolled</span></td></tr>
+              <tr><td>CS223</td><td>HCI & Ergonomics</td><td>3</td><td><span class="tag green">Enrolled</span></td></tr>
+              <tr><td>MATH201</td><td>Discrete Math</td><td>3</td><td><span class="tag green">Enrolled</span></td></tr>
+              <tr><td>ENG201</td><td>Technical Writing</td><td>3</td><td><span class="tag yellow">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Announcements -->
+        <div class="dash-card">
+          <div class="card-header">
+            <h3>Announcements</h3>
+            <a href="#">See All</a>
+          </div>
+          <div class="announcements">
+            <div class="announce-item urgent">
+              <div class="announce-date">Jan 15, 2025</div>
+              <div class="announce-title">🔴 Enrollment Deadline Reminder</div>
+              <p>Last day to enroll for 2nd semester is January 20, 2025.</p>
+            </div>
+            <div class="announce-item">
+              <div class="announce-date">Jan 10, 2025</div>
+              <div class="announce-title">📢 Online Payment Now Available</div>
+              <p>Students can now pay tuition via GCash and bank transfer.</p>
+            </div>
+            <div class="announce-item">
+              <div class="announce-date">Jan 5, 2025</div>
+              <div class="announce-title">📋 Clearance Requirements</div>
+              <p>Complete all clearance requirements before enrollment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

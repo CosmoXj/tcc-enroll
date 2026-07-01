@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TCC – Grades</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="inner-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="images/tcc-logo.svg" alt="TCC" class="sidebar-logo"/>
+      <span class="sidebar-title">TCC Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item">🏠 Dashboard</a>
+      <a href="enrollment.html" class="nav-item">📋 Enrollment</a>
+      <a href="subjects.html" class="nav-item">📚 Subjects</a>
+      <a href="schedule.html" class="nav-item">📅 Schedule</a>
+      <a href="grades.html" class="nav-item active">📊 Grades</a>
+      <a href="payments.html" class="nav-item">💳 Payments</a>
+      <a href="profile.html" class="nav-item">👤 Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item logout">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">Academic Grades</div>
+      <div class="topbar-user">
+        <img src="images/avatar.svg" alt="Student" class="user-avatar"/>
+        <div><div class="user-name">Juan dela Cruz</div><div class="user-id">2024-00001</div></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">🎓</div>
+          <div class="stat-info"><div class="stat-value">1.75</div><div class="stat-label">Current GWA</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-info"><div class="stat-value">Dean's List</div><div class="stat-label">1st Sem Status</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">📋</div>
+          <div class="stat-info"><div class="stat-value">42</div><div class="stat-label">Total Units Passed</div></div>
+        </div>
+      </div>
+
+      <!-- Previous Semester -->
+      <div class="dash-card">
+        <div class="card-header"><h3>1st Semester 2024-2025 – Final Grades</h3><span class="tag green">Released</span></div>
+        <table class="mini-table">
+          <thead>
+            <tr><th>Code</th><th>Subject</th><th>Units</th><th>Midterm</th><th>Final</th><th>Grade</th><th>Remarks</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CS211</td><td>Programming Logic</td><td>3</td><td>88</td><td>92</td><td><strong>1.50</strong></td><td><span class="tag green">Passed</span></td></tr>
+            <tr><td>CS212</td><td>Computer Organization</td><td>3</td><td>82</td><td>85</td><td><strong>1.75</strong></td><td><span class="tag green">Passed</span></td></tr>
+            <tr><td>CS213</td><td>Web Development</td><td>3</td><td>91</td><td>94</td><td><strong>1.25</strong></td><td><span class="tag green">Passed</span></td></tr>
+            <tr><td>MATH101</td><td>College Algebra</td><td>3</td><td>78</td><td>80</td><td><strong>2.00</strong></td><td><span class="tag green">Passed</span></td></tr>
+            <tr><td>ENG101</td><td>Communication Arts</td><td>3</td><td>85</td><td>88</td><td><strong>1.75</strong></td><td><span class="tag green">Passed</span></td></tr>
+          </tbody>
+        </table>
+        <div class="gwa-summary">Semester GWA: <strong>1.65</strong> — <span class="tag green">Dean's Lister</span></div>
+      </div>
+
+      <!-- Current Semester -->
+      <div class="dash-card">
+        <div class="card-header"><h3>2nd Semester 2024-2025 – Ongoing</h3><span class="tag yellow">In Progress</span></div>
+        <table class="mini-table">
+          <thead>
+            <tr><th>Code</th><th>Subject</th><th>Units</th><th>Midterm</th><th>Final</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>CS221</td><td>Data Structures</td><td>3</td><td>—</td><td>—</td><td><span class="tag yellow">Ongoing</span></td></tr>
+            <tr><td>CS222</td><td>OOP</td><td>3</td><td>—</td><td>—</td><td><span class="tag yellow">Ongoing</span></td></tr>
+            <tr><td>CS223</td><td>HCI</td><td>3</td><td>—</td><td>—</td><td><span class="tag yellow">Ongoing</span></td></tr>
+            <tr><td>MATH201</td><td>Discrete Math</td><td>3</td><td>—</td><td>—</td><td><span class="tag yellow">Ongoing</span></td></tr>
+            <tr><td>ENG201</td><td>Technical Writing</td><td>3</td><td>—</td><td>—</td><td><span class="tag yellow">Ongoing</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+</body>
+</html>
